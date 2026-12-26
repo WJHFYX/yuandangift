@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#283e46">
+<title>2026 旅行长卷 · 山河有你</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#243b43;color:#283b38;font-family:"Microsoft YaHei",system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d5a45d;outline-offset:3px}[hidden]{display:none!important}
+.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#253b42d9;color:#f6e5bf;backdrop-filter:blur(18px);border-bottom:1px solid #e8d3a340}
+.brand{font:600 clamp(11px,3.1vw,17px) Georgia,serif;white-space:nowrap}.tools{display:flex;gap:6px}.pill{border:1px solid #e4cb9166;background:#e4cb911c;color:inherit;border-radius:30px;padding:7px 10px;font-size:12px;white-space:nowrap}.pill[aria-pressed=true]{background:#e9ca87;color:#334344}
+.scroll{position:relative;width:min(100%,720px);margin:auto;aspect-ratio:420/2780;overflow:hidden;background:linear-gradient(#f0d5a6,#b3c9c0 35%,#dbab8b 53%,#686b87 72%,#17233f);box-shadow:0 0 70px #101d2870}
+.scene,.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.intro{position:absolute;top:3%;left:5%;right:5%;text-align:center;color:#563d32;text-shadow:0 1px #fff0d8}.eyeline{font:10px Georgia,serif;letter-spacing:.24em}.intro h1{font:700 clamp(32px,8vw,60px)/1.2 "Songti SC","SimSun",Georgia,serif;letter-spacing:.08em;margin:10px 0}.intro p{font:clamp(14px,3.5vw,23px) "Songti SC","SimSun",serif;letter-spacing:.15em;margin:5px 0 12px}.begin{border:1px solid #8f624a80;background:#fff0d46b;border-radius:25px;padding:7px 16px;color:#714b36;font-size:12px}
+.stop{position:absolute;transform:translate(-50%,-50%);width:35%;border:0;background:none;padding:0;text-align:center;z-index:2;color:#33423a}.art{height:auto;aspect-ratio:1.28;position:relative;display:grid;place-items:center}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px #26363465);transition:transform .25s,filter .25s}.stop:hover img,.stop:focus-visible img{transform:scale(1.045);filter:drop-shadow(0 0 9px #ffe3a4)}.stop.tower .art{aspect-ratio:auto;height:clamp(130px,32vw,240px)}.tower img{max-height:240px;filter:drop-shadow(0 3px 4px #192f4280)}.stop.final{width:40%}.final .art{aspect-ratio:.86}.halo{position:absolute;inset:-8% -8%;border-radius:50%;background:radial-gradient(ellipse,#ffe7a566,transparent 70%);box-shadow:0 0 25px #f7ce7455;animation:glow 4s ease-in-out infinite}.halo:before{content:"";position:absolute;inset:5%;border:2px dashed #f9d984;border-radius:50%;animation:orbit 18s linear infinite}.halo:after{content:"✧";position:absolute;top:2%;right:8%;font-size:24px;color:#ffe2a0}
+.label{display:inline-block;max-width:115%;margin-top:5px;padding:5px 10px 7px;border:1px solid #fff1d67a;border-radius:13px;background:#f9eed6b8;backdrop-filter:blur(9px);box-shadow:0 3px 12px #21343a30;color:#34423b;text-shadow:0 1px #fff5e2}.number{display:block;font:10px Georgia,serif;letter-spacing:.15em;color:#93533c}.name{display:block;font:700 clamp(14px,3.7vw,26px)/1.25 "Songti SC","SimSun",serif}.stamp{display:none;position:absolute;right:-8%;bottom:-5%;width:36px;height:36px;border:3px double #a93d32;border-radius:50%;transform:rotate(-17deg);color:#a93d32;background:#f5e3c6;font:700 9px "SimSun",serif;place-items:center}.done .stamp{display:grid}
+.endnote{position:absolute;bottom:1%;width:100%;text-align:center;font:10px Georgia,serif;letter-spacing:.2em;color:#ead9ad}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.dialog{width:min(500px,calc(100% - 24px));max-height:92dvh;overflow:auto;border:1px solid #dbc49b;border-radius:18px;background:linear-gradient(145deg,#fff2d7,#e9d8b9);color:#3e4036;padding:21px;box-shadow:0 20px 80px #13242c80,0 0 30px #f5d79e44}.dialog[open]{animation:appear .3s ease-out}.dialog::backdrop{background:#182b37aa;backdrop-filter:blur(8px)}.close{position:absolute;right:10px;top:9px;border:1px solid #bda681;border-radius:50%;background:#f6ecd5;width:32px;height:32px;font-size:22px;line-height:1}.kicker,.date{font:11px Georgia,serif;letter-spacing:.16em;color:#96583d}.kicker{margin:0 35px 12px 0}
+.frame{position:relative;background:#473e38;padding:10px 17px;border-radius:8px;touch-action:pan-y;box-shadow:0 5px 14px #5a493e45}.frame:before,.frame:after{content:"";position:absolute;top:5px;bottom:5px;width:7px;background:repeating-linear-gradient(to bottom,#ead9b7 0 6px,transparent 6px 13px);border-radius:2px;pointer-events:none}.frame:before{left:4px}.frame:after{right:4px}.photo{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#d7c5a4;cursor:zoom-in;animation:fade .35s ease}.arrows{position:absolute;inset:50% 20px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}.arrows button{pointer-events:auto;width:30px;height:30px;border:1px solid #b79c76;border-radius:50%;background:#f6e8ccdf;font-size:20px;line-height:1}.count{text-align:center;font:12px Georgia,serif;color:#786447;margin:8px}.letter h2,.gift h2{font:700 27px/1.3 "Songti SC","SimSun",serif;margin:8px 0}.letter p,.gift p{font:16px/1.75 "Songti SC","SimSun",serif;white-space:pre-wrap;margin:8px 0 16px}.actions{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}.action{border:1px solid #bda681;border-radius:24px;background:transparent;padding:8px 13px;font-size:13px}.action:disabled{opacity:.4;cursor:default}.primary{background:#486458;color:#fff3d9;border-color:#486458}.zoom{width:min(94vw,1000px);border:0;background:transparent;padding:35px 0 0}.zoom img{width:100%;max-height:80dvh;object-fit:contain}.zoom .close{top:0;right:0}.gift{text-align:center;padding:30px 20px}.gift h2{color:#96583d}.spark{font-size:32px;color:#a67a35}
+.edit-on [data-edit]{outline:1px dashed #bc6a45;outline-offset:3px;cursor:text}.edit-on .stop{outline:1px dashed #c78b58}.editor-tools{position:sticky;top:53px;z-index:4;background:#f4e5cbeF;padding:10px;border-bottom:1px solid #b8a27d;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;color:#483d30}.editor-tools button{font-size:12px}.edit-form{display:grid;gap:10px}.edit-form input,.edit-form textarea,.edit-form select{width:100%;border:1px solid #bda681;border-radius:8px;background:#fff5e1;color:#403c32;padding:8px}.edit-form label{display:grid;gap:5px;font-size:13px}.photo-row{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #cdbb9b}.photo-row img{width:48px;height:42px;object-fit:cover;border-radius:4px}.row-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.row-actions button{font-size:11px;padding:4px 8px}.notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#31483f;color:#f8e7c5;padding:9px 16px;border-radius:20px;z-index:20;font-size:13px;max-width:90%;text-align:center;pointer-events:none}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes glow{50%{opacity:.65;box-shadow:0 0 35px #ffda8055}}@keyframes fade{from{opacity:.2}to{opacity:1}}@keyframes appear{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@media(min-width:721px){.stop{width:32%}.stop.final{width:36%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.dialog:not(.zoom){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"),linear-gradient(145deg,#fff3da,#e9d8b9)}
+/* 明亮的糖果色长卷与模切贴纸 */
+body{background:linear-gradient(120deg,#fff6e5,#f4e7f5 48%,#d8eaff);color:#51465a}
+.bar{background:#fff5e8e8;color:#674d65;border-color:#e7c9ca;box-shadow:0 3px 16px #b687aa25}
+.pill{border-color:#d9b7c7;background:#fff9f1;color:#71516d}.pill[aria-pressed=true]{background:linear-gradient(#ffe7ab,#f7c5c7);color:#674564}
+.scroll{background:linear-gradient(#fff3db,#f8d6e3 25%,#c9eaff 48%,#f9dbbe 66%,#e4d5ff 84%,#cbbaf5);box-shadow:0 0 65px #b89fbe50}
+.intro{color:#82526b;text-shadow:0 1px 3px #fff9e9}.begin{background:#fff9eac9;border-color:#d7a7bc;color:#88516c;box-shadow:0 3px 9px #ba81a22b}
+.art img,.tower img{filter:drop-shadow(1.5px 0 0 #fffaf0) drop-shadow(-1.5px 0 0 #fffaf0) drop-shadow(0 1.5px 0 #fffaf0) drop-shadow(0 -1.5px 0 #fffaf0) drop-shadow(1px 2px 2px #a2739466) drop-shadow(0 5px 5px #795d8c38)}
+.stop:hover img,.stop:focus-visible img{filter:drop-shadow(1.5px 0 0 white) drop-shadow(-1.5px 0 0 white) drop-shadow(0 1.5px 0 white) drop-shadow(0 -1.5px 0 white) drop-shadow(0 5px 8px #e8a6c8)}
+.label{background:#fff8e8d9;border-color:#fff9e9;color:#684c66;box-shadow:0 3px 12px #9c719e38;text-shadow:none}.number{color:#a25779}
+.halo{background:radial-gradient(ellipse,#fff6aa99,transparent 70%);box-shadow:0 0 28px #ffdd945e}
+.endnote{color:#775d91}.editor-tools{background:#fff1e9;color:#71516d}
+.sound-control{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px}
+.sound-disc{position:relative;display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:repeating-radial-gradient(circle,#292535 0 1px,#514456 1.5px 2px,#292535 2.5px 3px);box-shadow:0 1px 3px #6f506a66}
+.sound-disc:before{content:"";width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#3a2936 0 1px,#e9bc70 1.5px 4px)}
+.sound-control[aria-pressed=false] .sound-disc:after{content:"";position:absolute;width:22px;height:2px;border-radius:2px;background:#f4d4c2;transform:rotate(-45deg);box-shadow:0 1px 2px #39273b}
+.sound-control[aria-pressed=true] .sound-disc{animation:vinylSpin 5s linear infinite;box-shadow:0 0 9px #e7ad55aa}
+@keyframes vinylSpin{to{transform:rotate(360deg)}}
+.art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,#fff9,transparent 34%,transparent 70%,#ffeac733);mask:var(--sticker-mask) center/contain no-repeat;-webkit-mask:var(--sticker-mask) center/contain no-repeat;opacity:.38}
+@media(max-width:440px){.bar{padding:8px;gap:4px}.brand{font-size:clamp(9px,2.8vw,12px);white-space:normal}.tools{gap:3px;flex-shrink:0}.pill{font-size:10px;padding:6px 7px}}
+/* 大相册与终点信纸 */
+.book-dialog{width:min(1000px,calc(100vw - 32px));max-width:none;height:min(700px,90dvh);max-height:90dvh;padding:0;overflow:hidden;background:#f5e6d1;border:1px solid #e8c9b5;border-radius:16px}
+.book-dialog[open]{display:flex;flex-direction:column}
+.book-dialog::backdrop,.letter-dialog::backdrop{background:#242033b8;backdrop-filter:blur(10px)}
+.book-head,.book-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;background:linear-gradient(110deg,#fff2df,#f0d8e3);flex-shrink:0}
+.book-head .kicker{margin:0;color:#8a5673}.book-head .close{position:static;flex-shrink:0}
+.book-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0;perspective:1800px;overflow:hidden;background:#e4c8b6;touch-action:pan-y}
+.book-page{position:relative;min-width:0;min-height:0;overflow:auto;background-color:#fff1db;background-image:repeating-linear-gradient(0deg,#b18c6d08 0 1px,transparent 1px 4px);padding:clamp(18px,3vw,40px);color:#684a54}
+.book-left{box-shadow:inset -14px 0 18px -17px #684534;border-right:1px solid #cba99b;display:flex;align-items:center;justify-content:center}
+.book-right{box-shadow:inset 12px 0 18px -17px #684534;transform-origin:left center}
+.book-right .letter{height:100%;display:flex;flex-direction:column;justify-content:center}
+.book-right .letter h2,.preview-letter h2{font:700 clamp(25px,3.5vw,40px)/1.35 "Songti SC","SimSun",serif;margin:12px 0}
+.book-right .letter p,.preview-letter p{font:clamp(17px,2.2vw,23px)/1.95 "Songti SC","SimSun",Georgia,serif;color:#684a54;white-space:pre-wrap}
+.book-right .letter:before{content:"✧";color:#bd8295;font-size:30px}
+.cover-art{text-align:center;width:100%;color:#8d5975}.cover-art img{width:85%;height:clamp(120px,28vh,260px);object-fit:contain;filter:drop-shadow(0 7px 6px #b48a9c55)}
+.cover-art .cover-oval{border-radius:50%;background:radial-gradient(ellipse,#fff9d5,#f5d6e6 60%,#e8d2f1);padding:14px;border:1px solid #fff8eb}
+.cover-art small,.page-caption{font:12px Georgia,"SimSun",serif;letter-spacing:.12em;color:#95667d}
+.preview-letter{width:100%}.preview-photo,.book-photo img{width:100%;height:100%;object-fit:contain}
+.book-photo{height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0}
+.photo-open{display:block;width:100%;min-height:0;flex:1;border:0;background:transparent;padding:0;cursor:zoom-in}
+.book-photo img{border:5px solid #fff9eb;border-radius:5px;box-shadow:0 5px 14px #9e76865c;background:#f1dfcb;aspect-ratio:1.2}
+.book-photo .count{margin:0}.page-caption{text-align:center;white-space:pre-wrap}
+.book-foot{flex-wrap:wrap}.page-nav{display:flex;align-items:center;gap:8px}.page-nav .count{margin:0;min-width:48px}
+.page-corner{border:1px solid #c99eb0;background:#fff5e8;color:#80546b;border-radius:50%;width:34px;height:34px;font-size:21px;line-height:1}
+.book-edge{position:absolute;z-index:5;bottom:8px;border:0;background:#fff5e8d9;color:#996781;border-radius:8px;padding:4px 10px;font-size:17px;box-shadow:0 2px 5px #ad849744}
+.book-edge.back-edge{left:8px}.book-edge.next-edge{right:8px}.book-edge:disabled{visibility:hidden}
+.turn-leaf{position:absolute;z-index:4;top:0;bottom:0;right:0;width:50%;transform-origin:left center;pointer-events:none;backface-visibility:hidden;animation:leafTurn .58s ease-in-out forwards;box-shadow:0 0 22px #6e425566}
+.turn-leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#67425755,transparent 35%,#fff8dc77);animation:leafShade .58s ease-in-out forwards}
+.book-right.turn-in{animation:leafIn .48s ease-out}
+@keyframes leafTurn{0%{transform:rotateY(0)}55%{transform:rotateY(-85deg) skewY(-2deg)}100%{transform:rotateY(-175deg)}}
+@keyframes leafShade{0%{opacity:0}50%{opacity:1}100%{opacity:.4}}
+@keyframes leafIn{from{transform:rotateY(-85deg);opacity:.65}to{transform:rotateY(0);opacity:1}}
+.letter-entry{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);z-index:2;border:1px solid #d6a2b5;border-radius:16px;background:linear-gradient(145deg,#fff6df,#f5cddd);padding:9px 17px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 14px #ad75a04d;color:#79506b;white-space:nowrap;font:700 15px "Songti SC","SimSun",serif}
+.envelope{width:37px;height:25px;position:relative;background:linear-gradient(#fff4df,#ebc6ad);border:1px solid #cb9b86;border-radius:3px;box-shadow:0 2px 4px #9c6b6355}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 48%,#c89c87 49% 51%,transparent 52%),linear-gradient(-32deg,transparent 48%,#c89c87 49% 51%,transparent 52%)}
+.envelope:after{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ae607b;color:#ffe3cc;border-radius:50%;width:15px;height:15px;font:11px/15px Georgia,serif;text-align:center;box-shadow:0 1px 3px #76505b}
+.letter-dialog{width:min(610px,calc(100vw - 22px));max-height:92dvh;padding:clamp(19px,4vw,38px);background:#fff1d9;background-image:repeating-linear-gradient(0deg,#bc967314 0 1px,transparent 1px 5px);border:1px solid #cca58b}
+.letter-dialog h2{font:700 30px "Songti SC","SimSun",serif;color:#86546a;margin:8px 0 16px}
+.letter-paper{border:1px solid #d8b99c;border-radius:8px;padding:14px;background:#fff8e8a8;display:grid;gap:10px}
+.letter-paper label{display:grid;gap:4px;font-size:12px;color:#886879}
+.letter-paper input,.letter-paper textarea{width:100%;border:1px solid #dfc3a6;border-radius:5px;background:#fff8e8;color:#634b50;padding:8px;font:16px/1.8 "Songti SC","SimSun",serif}
+.letter-paper textarea{min-height:210px;resize:vertical;background:repeating-linear-gradient(transparent 0 28px,#dcbda766 29px 30px),#fff8e8;line-height:30px}
+.letter-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.letter-status{font-size:12px;color:#886879;margin-top:8px}
+.dialog.zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:42px 12px 12px;border:0;border-radius:0;background:#211d2c}
+.dialog.zoom img{width:100%;height:100%;max-height:none;object-fit:contain}.dialog.zoom .close{top:8px;right:12px}
+/* 火漆信封开场 */
+body.opening-active{overflow:hidden}
+.opening{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 20% 18%,#fffbea 0,transparent 42%),radial-gradient(ellipse at 80% 78%,#f6d5de 0,transparent 44%),linear-gradient(135deg,#fff3dc,#f9dce5 46%,#f5e3ce);color:#80566a}
+.opening:before{content:"";position:absolute;inset:-15%;z-index:-1;background:radial-gradient(circle at 25% 30%,#fff8d9aa,transparent 20%),radial-gradient(circle at 72% 28%,#fffaf0bb,transparent 15%),radial-gradient(circle at 45% 75%,#fff5e688,transparent 24%);filter:blur(18px)}
+.opening-skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:15px;z-index:5;border:1px solid #cdaab477;border-radius:20px;background:#fff8ebaa;color:#885c72;font-size:11px;padding:6px 10px}
+.opening-flakes,.opening-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.opening-flake{position:absolute;top:-30px;color:#fffdf1;text-shadow:0 0 8px #fff7dc;animation:openingFall linear infinite;opacity:.8}
+@keyframes openingFall{to{transform:translate3d(var(--drift),calc(100dvh + 60px),0) rotate(180deg)}}
+.opening-center{width:min(88vw,490px);text-align:center;position:relative;perspective:1100px}
+.envelope-book{position:relative;width:100%;aspect-ratio:1.52;perspective:1100px;transform-style:preserve-3d}
+.envelope-book .envelope-back{box-shadow:0 16px 25px #a16e8352,inset 0 0 0 4px #f9e5c6,inset 0 0 0 6px #a87870}
+.envelope-back,.envelope-front,.envelope-flap,.envelope-card{position:absolute;inset:0;border-radius:9px}
+.envelope-back{background:repeating-linear-gradient(0deg,#b6957510 0 1px,transparent 1px 4px),linear-gradient(140deg,#fff5dc,#e9c9a7);border:2px solid #b28a63;box-shadow:inset 0 0 0 4px #f9e5c6,inset 0 0 0 6px #a87870}
+.envelope-card{inset:8% 8% 6%;z-index:2;background:linear-gradient(145deg,#fff6e2ef,#fbe3e8dd);border:1px solid #d6ac8c;box-shadow:0 0 16px #ffe5a7;display:grid;place-items:center;color:#bd7d95;font:24px Georgia,serif;transition:transform .65s .16s ease}
+.envelope-front{z-index:3;clip-path:polygon(0 25%,50% 60%,100% 25%,100% 100%,0 100%);background:repeating-linear-gradient(0deg,#b6957510 0 1px,transparent 1px 4px),linear-gradient(145deg,#fff4dc,#f1d9b9 65%,#eac7ae);border:2px solid #b28a63;box-shadow:inset 0 0 0 4px #fae7c8,inset 0 0 0 6px #a87870}
+.envelope-flap{z-index:4;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top center;backface-visibility:hidden;background:linear-gradient(165deg,#fff8e3,#f4d9b9 70%,#ddb999);border:2px solid #b28a63;transition:transform .65s .08s ease}
+.envelope-caption{position:absolute;z-index:5;bottom:9%;left:5%;right:5%;pointer-events:none;color:#80566a;text-shadow:0 1px #fff9e9}
+.envelope-caption strong{display:block;font:700 clamp(19px,5.2vw,31px)/1.25 "Songti SC","SimSun",Georgia,serif;letter-spacing:.035em}
+.envelope-caption small{display:block;margin-top:5px;font:clamp(8px,2.35vw,12px) Georgia,serif;letter-spacing:.07em}
+.wax-seal{position:absolute;z-index:6;left:50%;top:47%;transform:translate(-50%,-50%);width:clamp(48px,13vw,70px);aspect-ratio:1;border:1px solid #d5a36e;border-radius:45% 53% 47% 52%;background:radial-gradient(circle at 32% 22%,#c77c87,#9b405c 42%,#722a44 76%,#9e5363);box-shadow:0 3px 3px #72394d80,inset 0 2px 4px #f1b3aa,0 0 18px #efb87880;color:#f9d29c;display:grid;place-items:center;cursor:pointer;animation:sealGlow 2.8s ease-in-out infinite}
+.wax-seal:before{content:"";position:absolute;inset:12%;border:1px solid #e8b188;border-radius:50%;box-shadow:inset 0 1px 3px #5e243b}
+.wax-seal span{font:clamp(21px,5vw,32px) Georgia,serif;text-shadow:0 1px 2px #54243b;line-height:1}
+.opening-hint{font:clamp(13px,3.5vw,17px) "Songti SC","SimSun",serif;letter-spacing:.08em;margin:25px 0 0;color:#97677c}
+.opening.is-open .envelope-flap{transform:rotateX(175deg)}
+.opening.is-open .envelope-card{transform:translateY(-48%)}
+.opening.is-open .wax-seal{animation:sealLift .6s ease forwards;pointer-events:none}
+.opening.is-leaving{animation:openingExit .35s .7s ease-in forwards;pointer-events:none}
+.opening-spark{position:absolute;left:50%;top:46%;font:20px Georgia,serif;opacity:0;animation:sparkFly .85s ease-out forwards;color:#d996ae;text-shadow:0 0 9px #fff4ce}
+@keyframes sealGlow{50%{box-shadow:0 3px 3px #72394d80,inset 0 2px 4px #f1b3aa,0 0 27px #efb878cc}}
+@keyframes sealLift{0%{transform:translate(-50%,-50%) rotate(0)}25%{transform:translate(-50%,-50%) rotate(-9deg)}50%{transform:translate(-50%,-50%) rotate(7deg)}100%{transform:translate(-50%,-65%) scale(.8);opacity:0}}
+@keyframes openingExit{to{opacity:0;transform:scale(1.04)}}
+@keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.opening-flake{display:none}.opening.is-leaving{animation:none}.wax-seal{animation:none}}
+@media(max-width:700px){
+ .book-dialog{width:calc(100vw - 12px);height:90dvh;border-radius:12px}
+ .book-stage{grid-template-columns:1fr}.book-left{display:none}
+ .book-page{padding:19px 17px}.book-right{box-shadow:none}
+ .turn-leaf{width:100%}.book-head,.book-foot{padding:9px 10px}
+ .book-foot .action{padding:6px 9px;font-size:12px}
+ .book-photo img{aspect-ratio:auto}.book-right .letter p{font-size:19px}
+}
+</style>
+</head>
+<body class="opening-active">
+<section id="opening" class="opening" role="dialog" aria-modal="true" aria-labelledby="openingTitle">
+  <div id="openingFlakes" class="opening-flakes" aria-hidden="true"></div>
+  <button id="skipOpening" class="opening-skip">跳过开场</button>
+  <div class="opening-center">
+    <div class="envelope-book">
+      <div class="envelope-back"></div><div class="envelope-card" aria-hidden="true">✧ ♥ ✧</div>
+      <div class="envelope-front"></div><div class="envelope-flap"></div>
+      <div class="envelope-caption"><strong id="openingTitle" data-edit="text.openingTitle">2026 → 2027 旅行足迹</strong><small data-edit="text.openingSubtitle">For My Favorite Person · From Your Boss</small></div>
+      <button id="waxSeal" class="wax-seal" aria-label="拆开火漆信封"><span aria-hidden="true">♥</span></button>
+    </div>
+    <p class="opening-hint" data-edit="text.openingHint">点击火漆印章，拆开我们的 2026</p>
+  </div>
+  <div id="openingBurst" class="opening-burst" aria-hidden="true"></div>
+</section>
+<header class="bar"><span class="brand" data-edit="text.brand">From your boss · 2026 → 2027</span><div class="tools"><button id="particlesToggle" class="pill" aria-pressed="true" title="切换氛围粒子">✧ 氛围</button><button id="sound" class="pill sound-control" aria-pressed="false" aria-label="播放或暂停背景音乐"><span class="sound-disc" aria-hidden="true"></span><span id="soundLabel" data-edit="text.mute">♫ 静音</span></button><button id="editToggle" class="pill" aria-pressed="false">✎ 编辑模式</button></div></header>
+<nav id="editorTools" class="editor-tools" hidden>
+  <button class="action" id="previewOpening">预览开场</button><button class="action" id="managePhotos">管理图册照片</button><button class="action" id="exportJson">导出 JSON</button><button class="action" id="copyData">复制配置</button><button class="action" id="exportHtml">保存为 HTML</button><button class="action" id="reset">重置默认</button>
+</nav>
+<main class="scroll" id="scroll">
+  <svg id="scene" class="scene" viewBox="0 0 420 2780" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg id="route" class="route" viewBox="0 0 420 2780" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <section class="intro"><div class="eyeline" data-edit="text.eyeline">A JOURNEY IN FIVE STOPS</div><h1 data-edit="text.title">2026 旅行长卷</h1><p data-edit="text.subtitle">山河有迹，归途有你</p><button class="begin" id="begin" data-edit="text.begin">沿着山河出发 ↓</button></section>
+  <div id="stops"></div><button class="letter-entry" id="openLetter"><span class="envelope" aria-hidden="true"></span>打开终点来信</button><div class="endnote" data-edit="text.end">✦　END OF THE JOURNEY　✦</div>
+</main>
+<canvas id="dust" aria-hidden="true"></canvas>
+<audio id="bgm" src="./audio/bgm.mp3" loop preload="auto"></audio>
+<dialog id="album" class="dialog book-dialog">
+  <header class="book-head"><div id="kicker" class="kicker"></div><button id="albumPhotos" class="action" hidden>编辑本站照片</button><button class="close" id="closeAlbum" aria-label="关闭图册">×</button></header>
+  <div class="book-stage" id="bookStage">
+    <div class="book-page book-left" id="bookLeft" aria-hidden="true"></div>
+    <div class="book-page book-right" id="bookRight">
+      <div class="letter" id="bookLetter"><div class="date" id="date"></div><h2 id="place"></h2><p id="message"></p></div>
+      <figure class="book-photo" id="bookPhoto" hidden><button class="photo-open" id="openPhoto" aria-label="放大照片"><img id="photo" alt="旅行照片"></button><figcaption class="page-caption" id="caption"></figcaption></figure>
+    </div>
+    <button id="cornerPrev" class="book-edge back-edge" aria-label="翻到上一页">‹</button>
+    <button id="cornerNext" class="book-edge next-edge" aria-label="翻到下一页">›</button>
+  </div>
+  <footer class="book-foot">
+    <div class="page-nav"><button class="page-corner" id="prevPhoto" aria-label="上一页">‹</button><span class="count" id="count" aria-live="polite"></span><button class="page-corner" id="nextPhoto" aria-label="下一页">›</button></div>
+    <div class="actions"><button class="action" id="prevStop" data-edit="text.prev">上一站</button><button class="action" id="nextStop" data-edit="text.next">下一站</button><button class="action primary" id="back" data-edit="text.back">返回地图</button></div>
+  </footer>
+</dialog>
+<dialog id="zoom" class="dialog zoom"><button class="close" id="closeZoom" aria-label="关闭放大">×</button><img id="largePhoto" alt="放大照片"></dialog>
+<dialog id="gift" class="dialog gift"><div class="spark">✧ ♥ ✧</div><h2 data-edit="text.giftTitle">2027新年快乐</h2><p data-edit="text.gift">走过山河，最好的终点始终是你。新的一年，继续一起出发。</p><button id="closeGift" class="action primary" data-edit="text.giftClose">收下祝福</button></dialog>
+<dialog id="letterDialog" class="dialog letter-dialog">
+  <button class="close" id="closeLetter" aria-label="关闭信纸">×</button>
+  <div class="kicker">A LETTER FOR YOU · 2027</div><h2>给你的新年信</h2>
+  <div class="letter-paper">
+    <label>称呼<input id="letterTo" maxlength="100"></label>
+    <label>正文<textarea id="letterBody" placeholder="亲爱的，想对你说……"></textarea></label>
+    <label>落款<input id="letterFrom" maxlength="100"></label>
+    <label>日期<input id="letterDate" maxlength="100"></label>
+  </div>
+  <div class="letter-tools"><button class="action primary" id="saveLetter">保存信件</button><button class="action" id="exportLetter">导出文本</button></div>
+  <div class="letter-status" id="letterStatus" role="status">内容自动保存在当前浏览器</div>
+</dialog>
+<dialog id="editDialog" class="dialog"><button class="close" id="closeEditor" aria-label="关闭编辑">×</button><div class="kicker">JOURNAL EDITOR</div><form id="editForm" class="edit-form"></form></dialog>
+<div id="notice" class="notice" hidden role="status"></div>
+<script id="savedConfig" type="application/json">{"trip":[{"stop":"STOP 01","name":"武汉 ","date":"2026 · 第一站","message":"武汉，穿美裙子的宝宝，超级美哦，又优雅又可爱又端庄又活泼~~","image":"./images/landmarks/1_wuhan.png","photos":[{"src":"./images/trip_photos/stop_01/01_3b7e131d2c2b.jpg","caption":"微信图片_20261226155621_258_2"},{"src":"./images/trip_photos/stop_01/02_efb647ca2cfc.jpg","caption":"微信图片_20261226155621_257_2"},{"src":"./images/trip_photos/stop_01/03_b3cd10cdb509.jpg","caption":"微信图片_20261226155621_255_2"},{"src":"./images/trip_photos/stop_01/04_76e1e5e9df20.jpg","caption":"微信图片_20261226155621_253_2"}],"x":105,"y":390},{"stop":"STOP 02","name":"景德镇 ","date":"2026 · 第二站","message":"景德镇没有那么多照片，不过宝宝每一张都很漂亮哦，居然会有对着假月亮许愿的傻猪hhh","image":"./images/landmarks/2_jingdezhen.png","photos":[{"src":"./images/trip_photos/stop_02/01_b519a7c1e6b1.jpg","caption":"微信图片_20261226155725_262_2"},{"src":"./images/trip_photos/stop_02/02_fd6a2c6f0ed5.jpg","caption":"微信图片_20261226155725_261_2"},{"src":"./images/trip_photos/stop_02/03_6593cde1d28b.jpg","caption":"微信图片_20261226155725_260_2"},{"src":"./images/trip_photos/stop_02/04_87dc854996bd.jpg","caption":"微信图片_20261226155725_259_2"}],"x":305,"y":790},{"stop":"STOP 03","name":"长沙 ","date":"2026 · 第三站","message":"在长沙随手一拍宝宝都特别特别美，但是没关系，宝宝可以和我一起加图片写文字","image":"./images/landmarks/3_changsha.png","photos":[{"src":"./images/trip_photos/stop_03/01_7caffb90385c.jpg","caption":"微信图片_20261226162434_280_2"},{"src":"./images/trip_photos/stop_03/02_a38d7ae940b4.jpg","caption":"微信图片_20261226162434_278_2"},{"src":"./images/trip_photos/stop_03/03_0b9e291bd51d.jpg","caption":"微信图片_20261226162434_277_2"},{"src":"./images/trip_photos/stop_03/04_661c3ea11d1a.jpg","caption":"微信图片_20261226162434_276_2"},{"src":"./images/trip_photos/stop_03/05_59053898379a.jpg","caption":"微信图片_20261226162434_279_2"}],"x":105,"y":1200},{"stop":"STOP 04","name":"广州 ","date":"2026 · 第四站","message":"在广州这个猪一直嫌弃拍不出好看的照片，然后她也接受自己是瘟猪和傻猪，说一些猪才会说的话，笑声像个傻子一样，老是可爱到我","image":"./images/landmarks/4_guangzhou.png","photos":[{"src":"./images/trip_photos/stop_04/01_d87d80cc7011.jpg","caption":"微信图片_20261226162750_281_2"},{"src":"./images/trip_photos/stop_04/02_605af2d11b77.jpg","caption":"微信图片_20261226162750_282_2"},{"src":"./images/trip_photos/stop_04/03_60bc930617d6.jpg","caption":"微信图片_20261226162750_283_2"},{"src":"./images/trip_photos/stop_04/04_fa08d9bd61b5.jpg","caption":"微信图片_20261226162750_284_2"},{"src":"./images/trip_photos/stop_04/05_0ee0394f2461.jpg","caption":"微信图片_20261226162750_285_2"},{"src":"./images/trip_photos/stop_04/06_cfdb0f76ae82.jpg","caption":"微信图片_20261226162831_286_2"}],"x":305,"y":1610},{"stop":"STOP 05","name":"终点 最蠢的猪","date":"2026 · 最终站","message":"这些是我手机上存的我宝宝最有氛围感的照片，超级超级美哦！下面请宝宝欣赏自己的盛世美颜吧！","image":"./images/landmarks/5_girlfriend.png","photos":[{"src":"./images/trip_photos/stop_05/01_23fde4f803cc.jpg","caption":"微信图片_20261226173727_305_2"},{"src":"./images/trip_photos/stop_05/02_44808d88068c.jpg","caption":"微信图片_20261226165156_287_2"},{"src":"./images/trip_photos/stop_05/03_e5dd4e7b99f4.jpg","caption":"微信图片_20261226165156_288_2"},{"src":"./images/trip_photos/stop_05/04_38ab082fa240.jpg","caption":"微信图片_20261226165156_289_2"},{"src":"./images/trip_photos/stop_05/05_3a7ac212e2be.jpg","caption":"微信图片_20261226165156_290_2"},{"src":"./images/trip_photos/stop_05/06_bd6d548b5bdd.jpg","caption":"微信图片_20261226165156_291_2"},{"src":"./images/trip_photos/stop_05/07_9e00b3a46b73.jpg","caption":"微信图片_20261226165156_292_2"},{"src":"./images/trip_photos/stop_05/08_b11629f0407c.jpg","caption":"微信图片_20261226165156_293_2"},{"src":"./images/trip_photos/stop_05/09_dd1aa075fea9.jpg","caption":"微信图片_20261226165156_294_2"},{"src":"./images/trip_photos/stop_05/10_d7db0f67920f.jpg","caption":"微信图片_20261226165156_295_2"},{"src":"./images/trip_photos/stop_05/11_0feb03375315.jpg","caption":"微信图片_20261226165156_296_2"},{"src":"./images/trip_photos/stop_05/12_103c26a126b7.jpg","caption":"微信图片_20261226165156_297_2"},{"src":"./images/trip_photos/stop_05/13_4d71bc8e0fab.jpg","caption":"微信图片_20261226165156_298_2"},{"src":"./images/trip_photos/stop_05/14_024d2a7b75b4.jpg","caption":"微信图片_20261226165156_299_2"},{"src":"./images/trip_photos/stop_05/15_cbc2cd77fe73.jpg","caption":"微信图片_20261226165156_300_2"}],"x":210,"y":2510}],"text":{"brand":"From your boss · 2026 → 2027","mute":"♫ 静音","play":"♫ 播放中","eyeline":"A JOURNEY IN FIVE STOPS","title":"2026 旅行长卷","subtitle":"山河有迹，归途有你","begin":"沿着山河出发 ↓","end":"✦　END OF THE JOURNEY　✦","prev":"上一站","next":"下一站","back":"返回地图","stamp":"已打卡","giftTitle":"2027新年快乐","gift":"走过山河，最好的终点始终是你。新的一年，继续一起出发。","giftClose":"收下祝福","openingTitle":"2026 → 2027 旅行足迹","openingSubtitle":"For My Favorite Person · From Your Boss","openingHint":"点击火漆印章，拆开我们的 2026"},"letter":{"to":"我最爱的小猪","body":"致我最爱的小猪：\n     这一年我们旅了很多次游哦，和宝宝在一起把我前面十几年没旅的游全都游遍啦！虽然每次我们基本上都没玩到什么，但是每次玩完回味起来总是会忍不住笑，宝宝真的是我的解压秘密武器哦。谢谢你一直陪着我，那么可爱，让我那么开心。\n\n路线图走到最后，本来想搞点什么隆重的仪式，结果发现憋不出来。但我想对宝宝说，谢谢你这一年带着我瞎跑，让我也去旅游了很多次，见了很多东西。你偶尔叫我一声老大，其实我可开心了，我感觉你叫我老大的时候特别可爱哦。新的一年继续归我罩着，也继续麻烦你管着我一点\n  \n  如果把 2026 年折成一张地图，前面的城市只是坐标，你才是真正的终点。我一直不太擅长把喜欢说得特别漂亮，总想着做点什么、攒点什么，到最后还是觉得最普通的陪伴最重要，咱俩把日子过好比啥都强\n  最后呢，希望 2027 年的风轻一点，愿小猪少一点疲惫、多一点顺心，而我永远在你回头就能看见的地方，等你来抱抱，等你来充电","from":"爱你的老大","date":"2027 年 1 月 1 日"}}</script>
+<script>
+// 修改站点文字、照片和坐标。照片支持相对路径，caption 为照片小标题。
+const TRIP_DATA = [
+  {stop:"STOP 01",name:"武汉 · 黄鹤楼",date:"2026 · 第一站",message:"黄鹤楼的檐角映着江城晚霞。有你陪伴，旅途从第一步就变得温柔。",image:"./images/landmarks/1_wuhan.png",photos:[],x:105,y:390},
+  {stop:"STOP 02",name:"景德镇 · 青花瓷与陶瓷博物馆",date:"2026 · 第二站",message:"青花静静绽放，像我们把平凡的日子一笔一笔画成珍藏。",image:"./images/landmarks/2_jingdezhen.png",photos:[],x:305,y:790},
+  {stop:"STOP 03",name:"长沙 · 橘子洲雕塑",date:"2026 · 第三站",message:"湘江的风吹过橘子洲，我们并肩望向远方。一起走过的路都值得记在心里。",image:"./images/landmarks/3_changsha.png",photos:[],x:105,y:1200},
+  {stop:"STOP 04",name:"广州 · 广州塔",date:"2026 · 第四站",message:"广州塔点亮夜空，城市灯火像落下的星星。最闪亮的还是你的笑容。",image:"./images/landmarks/4_guangzhou.png",photos:[],x:305,y:1610},
+  {stop:"STOP 05",name:"终点 · 我最爱的你",date:"2026 · 最终站",message:"走过四座城，才发现最想抵达的地方一直是你。谢谢你成为下一段旅程的起点。",image:"./images/landmarks/5_girlfriend.png",photos:[],x:210,y:2510}
+];
+const DEFAULT_TEXT={brand:"From your boss · 2026 → 2027",mute:"♫ 静音",play:"♫ 播放中",eyeline:"A JOURNEY IN FIVE STOPS",title:"2026 旅行长卷",subtitle:"山河有迹，归途有你",begin:"沿着山河出发 ↓",end:"✦　END OF THE JOURNEY　✦",prev:"上一站",next:"下一站",back:"返回地图",stamp:"已打卡",giftTitle:"2027新年快乐",gift:"走过山河，最好的终点始终是你。新的一年，继续一起出发。",giftClose:"收下祝福"};
+Object.assign(DEFAULT_TEXT,{
+ openingTitle:"2026 → 2027 旅行足迹",
+ openingSubtitle:"For My Favorite Person · From Your Boss",
+ openingHint:"点击火漆印章，拆开我们的 2026"
+});
+const $=id=>document.getElementById(id), clone=v=>JSON.parse(JSON.stringify(v));
+const defaults={trip:clone(TRIP_DATA),text:clone(DEFAULT_TEXT),letter:{to:"我最爱的你",body:"谢谢你陪我走过 2026 年的山川与灯火。\n新的一年，愿我们继续一起出发。",from:"爱你的 boss",date:"2027 年 1 月 1 日"}};
+// 写回的配置作为默认内容。配置变化时使用独立的浏览器保存空间。
+const embeddedText=$("savedConfig").textContent;
+let embeddedConfig=null,configHash=2166136261;
+try{const value=JSON.parse(embeddedText);if(value?.trip?.length===5&&value.text)embeddedConfig=value}catch{}
+if(embeddedConfig){
+ for(const ch of embeddedText)configHash=Math.imul(configHash^ch.charCodeAt(0),16777619);
+ defaults.trip=clone(embeddedConfig.trip);
+ defaults.text={...defaults.text,...embeddedConfig.text};
+ defaults.letter={...defaults.letter,...embeddedConfig.letter};
+}
+const storageKey=embeddedConfig?location.pathname+"::"+(configHash>>>0).toString(16):location.pathname;
+const localConfigKey=embeddedConfig?"scroll2026-config:"+storageKey:"scroll2026-config";
+let config=clone(defaults), editing=false,active=0,slide=0,checks=[],noticeTimer,editTargets=null;
+try{const saved=JSON.parse(localStorage.getItem(localConfigKey)||"null");if(saved?.trip?.length===5)config=saved;
+ checks=JSON.parse(localStorage.getItem("scroll2026-checks")||"[]");if(!Array.isArray(checks))checks=[];
+}catch{}
+function notice(t){$("notice").textContent=t;$("notice").hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$("notice").hidden=true,2700)}
+function save(){try{localStorage.setItem(localConfigKey,JSON.stringify(config));return true}catch{notice("浏览器存储空间不足，请导出 HTML 保存");return false}}
+function getPath(p){return p.split(".").reduce((a,k)=>a?.[k],config)}
+function setPath(p,v){const parts=p.split("."),key=parts.pop();let obj=parts.reduce((a,k)=>a[k],config);obj[key]=v}
+function bindText(el,path){editTargets=null;el.dataset.edit=path;el.textContent=getPath(path)||""}
+function refreshText(){document.querySelectorAll("[data-edit]").forEach(el=>{const v=getPath(el.dataset.edit);if(typeof v==="string")el.textContent=v})}
+// 场景以统一画布坐标绘制，固定随机种子保证景物位置稳定。
+let seed=9182;
+function rand(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+const river="M300 -40 C390 140 145 245 230 425 S370 580 238 765 S65 930 185 1100 S355 1270 240 1450 S95 1640 190 1840 S350 2050 226 2230 S85 2450 190 2620 S270 2730 250 2820";
+function scene(){
+ let s=`<defs>
+ <linearGradient id="dreamSky" x1=".1" y1="0" x2=".65" y2="1"><stop stop-color="#fff6df"/><stop offset=".17" stop-color="#ffd9e5"/><stop offset=".34" stop-color="#c9edff"/><stop offset=".51" stop-color="#ffe7cb"/><stop offset=".67" stop-color="#ffe1ce"/><stop offset=".82" stop-color="#e9d8ff"/><stop offset="1" stop-color="#cdbfff"/></linearGradient>
+ <linearGradient id="dreamRiver" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#f9e9ff"/><stop offset=".25" stop-color="#a7e5ff"/><stop offset=".5" stop-color="#dbf8ff"/><stop offset=".75" stop-color="#b5caff"/><stop offset="1" stop-color="#f8d0f0"/></linearGradient>
+ <linearGradient id="hillPink" x2=".15" y2="1"><stop stop-color="#fff1d9"/><stop offset=".4" stop-color="#f7c6d7"/><stop offset="1" stop-color="#e5b7e6" stop-opacity=".4"/></linearGradient>
+ <linearGradient id="hillBlue" x2=".2" y2="1"><stop stop-color="#e1faff"/><stop offset=".45" stop-color="#b6ddfa"/><stop offset="1" stop-color="#b6b8ef" stop-opacity=".5"/></linearGradient>
+ <radialGradient id="bloomClay" cx=".32" cy=".2" r=".82"><stop stop-color="#fff7ee"/><stop offset=".34" stop-color="#ffd6e5"/><stop offset=".7" stop-color="#f2a1c5"/><stop offset="1" stop-color="#c17cb3"/></radialGradient>
+ <radialGradient id="leafClay" cx=".32" cy=".2" r=".85"><stop stop-color="#fff1cf"/><stop offset=".25" stop-color="#c3f1db"/><stop offset=".65" stop-color="#87d4c6"/><stop offset="1" stop-color="#67a9bc"/></radialGradient>
+ <radialGradient id="violetClay" cx=".28" cy=".15" r=".85"><stop stop-color="#fff3ff"/><stop offset=".3" stop-color="#dfcaff"/><stop offset=".7" stop-color="#b99ce9"/><stop offset="1" stop-color="#9479c3"/></radialGradient>
+ <radialGradient id="orangeClay" cx=".3" cy=".15" r=".9"><stop stop-color="#fff1bf"/><stop offset=".35" stop-color="#ffc98b"/><stop offset=".72" stop-color="#ed9b66"/><stop offset="1" stop-color="#c87963"/></radialGradient>
+ <radialGradient id="blueClay" cx=".28" cy=".15" r=".9"><stop stop-color="#f3ffff"/><stop offset=".35" stop-color="#bcefff"/><stop offset=".72" stop-color="#8bc8f0"/><stop offset="1" stop-color="#799dd1"/></radialGradient>
+ <radialGradient id="bokeh"><stop stop-color="#fffdf2" stop-opacity=".85"/><stop offset=".5" stop-color="#fff6d9" stop-opacity=".42"/><stop offset="1" stop-color="#fff0d9" stop-opacity="0"/></radialGradient>
+ <radialGradient id="contact"><stop stop-color="#996c9e" stop-opacity=".45"/><stop offset="1" stop-color="#ad8ab5" stop-opacity="0"/></radialGradient>
+ <filter id="softFocus" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+ <g id="floret"><path d="M0 0 C-8 -2 -7 -8 -2 -7 Q2 -6 0 0 C2 -8 8 -8 7 -3 Q6 1 0 0 C8 1 9 7 4 7 Q0 6 0 0 C-1 8 -7 8 -7 3 Q-6 0 0 0Z" fill="url(#bloomClay)" stroke="#ffe6eb" stroke-width=".65"/><circle r="1.5" fill="#ffe9a5"/></g>
+ <g id="hydra"><path d="M0 19 Q5 5 13 11 Q16 18 0 19 M2 17 Q-9 3 -13 10 Q-13 17 2 17" fill="url(#leafClay)"/><g fill="url(#violetClay)" stroke="#f5e8ff" stroke-width=".6"><path d="M0 0 q-6 -7 -8 -2 q-2 4 5 5 q-5 5 0 7 q4 1 5 -5 q7 5 8 0 q1 -4 -6 -5 q4 -7 -1 -8 q-4 0 -3 8Z"/><path d="M-9 5 q-6 -7 -8 -2 q-2 4 5 5 q-5 5 0 7 q4 1 5 -5 q7 5 8 0 q1 -4 -6 -5 q4 -7 -1 -8 q-4 0 -3 8Z"/><path d="M10 5 q-6 -7 -8 -2 q-2 4 5 5 q-5 5 0 7 q4 1 5 -5 q7 5 8 0 q1 -4 -6 -5 q4 -7 -1 -8 q-4 0 -3 8Z"/></g></g>
+ <g id="clayTree"><ellipse cx="28" cy="59" rx="26" ry="6" fill="url(#contact)"/><path d="M24 56 Q30 38 22 22 L26 19 Q32 34 30 42 L40 26 L43 28 Q31 44 31 56Z" fill="#b88b85" stroke="#f5d8c5" stroke-width="1.2"/>
+ <path d="M5 30 Q-2 23 5 17 Q1 9 12 8 Q17 -1 27 5 Q36 -1 41 8 Q52 7 53 17 Q61 25 51 31 Q45 39 35 33 Q25 39 17 32 Q9 37 5 30Z" fill="url(#bloomClay)" stroke="#fff2e6" stroke-width="1.4"/>
+ <path d="M8 17 Q13 7 22 10 M28 8 Q35 4 41 12 M5 25 Q13 28 19 24 M32 28 Q43 32 50 23" fill="none" stroke="#fff5e8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+ <use href="#floret" transform="translate(15 18) scale(.55)"/><use href="#floret" transform="translate(30 14) scale(.65)"/><use href="#floret" transform="translate(40 23) scale(.55)"/><use href="#floret" transform="translate(23 27) scale(.48)"/></g>
+ <g id="glowTree"><ellipse cx="26" cy="56" rx="25" ry="6" fill="url(#contact)"/><path d="M22 53 Q28 33 20 20 L24 18 Q30 29 29 39 L39 23 L42 26 Q32 39 29 53Z" fill="#b29095"/>
+ <path d="M4 28 Q-2 20 6 14 Q5 6 16 6 Q25 -2 33 4 Q43 2 46 12 Q55 16 49 27 Q43 35 33 31 Q21 36 13 30 Q7 33 4 28Z" fill="url(#leafClay)" stroke="#e8fff1" stroke-width="1.5"/>
+ <path d="M7 17 Q13 8 22 10 M29 7 Q38 6 42 14" fill="none" stroke="#f3ffe4" stroke-width="2.4" stroke-linecap="round"/>
+ <use href="#hydra" transform="translate(17 23) scale(.45)"/><use href="#hydra" transform="translate(34 19) scale(.5)"/></g>
+ <g id="kitty"><ellipse cx="24" cy="32" rx="23" ry="5" fill="url(#contact)"/><path d="M9 26 Q-2 26 3 18 Q7 13 10 20" fill="none" stroke="#dc9465" stroke-width="5" stroke-linecap="round"/>
+ <path d="M8 25 Q7 13 19 13 Q31 12 34 23 Q36 31 22 31 L13 30Z" fill="url(#orangeClay)" stroke="#ffe2b3" stroke-width="1"/>
+ <path d="M25 19 L25 8 Q26 6 31 13 L37 8 Q40 7 40 19 Q40 26 32 27 Q25 26 25 19Z" fill="url(#orangeClay)" stroke="#ffe1b5"/>
+ <path d="M28 20 q2 2 4 0 M35 20 q2 2 4 0 M17 15 q3 3 2 6 M12 17 q3 3 3 6" fill="none" stroke="#a96950" stroke-linecap="round"/>
+ <path d="M12 20 Q15 15 21 17" fill="none" stroke="#fff0c8" stroke-width="2" stroke-linecap="round"/></g>
+ <g id="puppy"><ellipse cx="25" cy="35" rx="24" ry="5" fill="url(#contact)"/><path d="M9 23 Q0 20 4 14 Q8 9 12 17" fill="none" stroke="#e6a477" stroke-width="5" stroke-linecap="round"/>
+ <path d="M8 23 Q11 13 25 17 Q34 18 36 26 L30 32 H15 Q8 31 8 23Z" fill="url(#orangeClay)" stroke="#ffe5c1"/>
+ <path d="M15 28 L14 34 M28 28 L29 34" stroke="#e7a67d" stroke-width="5" stroke-linecap="round"/>
+ <path d="M24 17 L24 7 Q26 5 30 12 L36 7 Q39 7 39 18 Q44 24 35 27 Q26 28 24 21Z" fill="url(#orangeClay)" stroke="#ffe7bd"/>
+ <path d="M28 21 Q33 18 40 21 Q38 27 33 26Z" fill="#fff0d5"/><circle cx="33" cy="17" r="1.4" fill="#665267"/><circle cx="40" cy="21" r="1.5" fill="#765267"/></g>
+ <g id="clayBoat"><ellipse cx="24" cy="35" rx="24" ry="5" fill="url(#contact)"/><path d="M2 23 Q24 30 46 21 L39 32 Q22 37 10 31Z" fill="url(#orangeClay)" stroke="#fff0cc" stroke-width="1.5"/><path d="M23 24 V2 L39 22Z" fill="url(#bloomClay)" stroke="#fff4e0"/><path d="M20 5 L8 22 H20Z" fill="url(#blueClay)"/><path d="M10 28 Q25 32 39 26" fill="none" stroke="#fff2cf" stroke-width="1.5"/></g>
+ <g id="balloon"><path d="M16 34 L19 43 M35 34 L31 43" stroke="#bb8a96" stroke-width="1.5"/><path d="M17 42 H33 L30 50 H20Z" fill="url(#orangeClay)" stroke="#ffe6c3"/>
+ <path d="M25 1 C-2 1 -3 24 17 37 Q25 40 33 37 C53 24 52 1 25 1Z" fill="url(#bloomClay)" stroke="#fff1ec" stroke-width="1.5"/>
+ <path d="M25 2 C10 6 10 24 22 37 H28 C39 22 40 6 25 2Z" fill="url(#violetClay)" opacity=".85"/>
+ <path d="M8 15 Q10 7 19 5" fill="none" stroke="#fff5ef" stroke-width="2.5" stroke-linecap="round"/></g>
+ </defs><rect width="420" height="2780" fill="url(#dreamSky)"/>`;
+ // 柔焦光斑与远景光晕
+ for(let i=0;i<185;i++){let x=rand()*420,y=rand()*2780,r=4+rand()*24;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#bokeh)" opacity="${.3+rand()*.55}"/>`}
+ // 沿长卷延伸的粉蓝山坡与柔光山脊
+ for(let y=210;y<2790;y+=145){
+   for(let side=0;side<2;side++){
+     const x=side?375+rand()*55:-30+rand()*65,b=y+rand()*22,w=85+rand()*70,h=45+rand()*65;
+     s+=`<path d="M${x-w} ${b} Q${x-w*.56} ${b-h*.45} ${x-w*.2} ${b-h} Q${x} ${b-h*1.1} ${x+w*.3} ${b-h*.56} T${x+w} ${b} Q${x} ${b+24} ${x-w} ${b}Z" fill="url(#${y%3?"hillPink":"hillBlue"})" opacity=".83"/>
+     <path d="M${x-w*.7} ${b-h*.34} Q${x-w*.2} ${b-h*1.08} ${x+w*.28} ${b-h*.53}" fill="none" stroke="#fff7ec" stroke-width="2" opacity=".8"/>`;
+   }
+ }
+ s+=`<path d="${river}" fill="none" stroke="#fff6e7" stroke-width="64" opacity=".75"/><path d="${river}" fill="none" stroke="url(#dreamRiver)" stroke-width="55"/>
+ <path d="${river}" fill="none" stroke="#fffafd" stroke-width="2" stroke-dasharray="7 17" opacity=".85"/>`;
+ for(let i=0;i<175;i++){let x=rand()*420,y=180+rand()*2560,w=3+rand()*12;s+=`<path d="M${x} ${y} q${w*.5} -2 ${w} 0" stroke="#fff6ed" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>`}
+ for(let i=0;i<205;i++){
+   const x=rand()*420,y=200+rand()*2520,w=22+rand()*23;
+   if(config.trip.some(t=>Math.abs(x-t.x)<86&&Math.abs(y-t.y)<110))continue;
+   const kind=i%5===0?"hydra":i%2?"clayTree":"glowTree";
+   const base=kind==="hydra"?34:56;
+   s+=`<use href="#${kind}" transform="translate(${x-w/2} ${y-w}) scale(${w/base})"/>`;
+ }
+ const props=[["kitty",20,520,44],["clayBoat",239,608,43],["balloon",163,650,35],["puppy",40,930,44],["kitty",151,1365,42],["clayBoat",164,1480,45],["balloon",227,1780,40],["puppy",65,1930,47],["clayBoat",180,2050,46],["balloon",124,2160,34],["kitty",65,2500,44]];
+ for(const [kind,x,y,w] of props)s+=`<use href="#${kind}" transform="translate(${x} ${y}) scale(${w/50})"/>`;
+ $("scene").innerHTML=s;
+}
+function drawRoute(){
+ let s=`<defs><filter id="shine" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="starline" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff0b4"/><stop offset=".25" stop-color="#ffb9de"/><stop offset=".5" stop-color="#b3eaff"/><stop offset=".75" stop-color="#f5c0ff"/><stop offset="1" stop-color="#ffe6a9"/></linearGradient></defs>`;
+ let d=`M${config.trip[0].x} ${config.trip[0].y}`;
+ for(let i=1;i<5;i++){
+   const a=config.trip[i-1],b=config.trip[i],m=(a.y+b.y)/2;
+   d+=` C${a.x} ${m},${b.x} ${m},${b.x} ${b.y}`;
+ }
+ s+=`<path id="flowPath" d="${d}" fill="none" stroke="#fbe2a1" stroke-width="8" opacity=".6" filter="url(#shine)"/>
+ <path d="${d}" fill="none" stroke="#c28bc9" stroke-width="10" stroke-linecap="round" opacity=".4"/>
+ <path d="${d}" fill="none" stroke="url(#starline)" stroke-width="8" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+ <path d="${d}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 31"><animate attributeName="stroke-dashoffset" from="62" to="0" dur="3s" repeatCount="indefinite"/></path>`;
+ // 每段中间的星形箭头标明前进方向。
+ for(let i=1;i<5;i++){
+   const a=config.trip[i-1],b=config.trip[i],x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+   const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+   s+=`<path d="M-6 -5 L6 0 L-6 5 L-2 0Z" transform="translate(${x} ${y}) rotate(${angle})" fill="#fff8d9" stroke="#ba80b2" stroke-width="1.2"/>`;
+ }
+ $("route").innerHTML=s;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)$("route").querySelectorAll("animate").forEach(el=>el.remove());
+}
+function renderStops(){
+ $("stops").replaceChildren();
+ config.trip.forEach((t,i)=>{
+   const b=document.createElement("button");b.className="stop"+(i===3?" tower":i===4?" final":"")+(checks.includes(i)?" done":"");
+   b.style.left=t.x/420*100+"%";b.style.top=t.y/2780*100+"%";
+   const art=document.createElement("div");art.className="art";art.style.setProperty("--sticker-mask",`url("${t.image}")`);
+   if(i===4){const halo=document.createElement("span");halo.className="halo";art.append(halo)}
+   const img=document.createElement("img");img.src=t.image;img.alt="";art.append(img);
+   const label=document.createElement("span");label.className="label";
+   const num=document.createElement("span");num.className="number";bindText(num,`trip.${i}.stop`);
+   const name=document.createElement("span");name.className="name";bindText(name,`trip.${i}.name`);
+   label.append(num,name);const stamp=document.createElement("span");stamp.className="stamp";bindText(stamp,"text.stamp");
+   b.append(art,label,stamp);b.onclick=()=>openAlbum(i);$("stops").append(b);
+ });
+}
+function placeholder(i){
+ const colors=["#be8861","#7597a2","#8a9c78","#9a8298","#bc8666"];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300"><rect width="480" height="300" fill="#ead4a9"/><circle cx="367" cy="62" r="32" fill="#f8e6b9"/><path d="M0 180 Q70 75 150 155 T310 140 T480 130 V300 H0Z" fill="${colors[i]}" opacity=".55"/><path d="M0 212 Q90 135 180 195 T340 177 T480 188 V300 H0Z" fill="${colors[i]}"/><path d="M0 248 Q120 204 240 244 T480 230 V300 H0Z" fill="#987052"/><rect x="12" y="12" width="456" height="276" fill="none" stroke="#9b8059" stroke-dasharray="5 5"/><text x="26" y="38" fill="#795c43" font-family="Georgia" font-size="13" letter-spacing="3">TRAVEL ALBUM · 0${i+1}</text></svg>`;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function photoList(){return config.trip[active].photos||[]}
+function pageTotal(){return 1+Math.max(1,photoList().length)}
+function photoSource(index){
+ const p=photoList()[index];
+ return (typeof p==="string"?p:p?.src)||placeholder(active);
+}
+function facingPage(page){
+ const left=$("bookLeft"),t=config.trip[active];left.replaceChildren();
+ if(page<0){
+   const cover=document.createElement("div");cover.className="cover-art";
+   const oval=document.createElement("div");oval.className="cover-oval";
+   const img=document.createElement("img");img.src=t.image;img.alt="";
+   oval.append(img);cover.append(oval);
+   const title=document.createElement("h2");title.textContent=t.name;
+   const sub=document.createElement("small");sub.textContent=t.stop+" · TRAVEL ALBUM";
+   cover.append(title,sub);left.append(cover);
+ }else if(page===0){
+   const box=document.createElement("div");box.className="preview-letter";
+   const date=document.createElement("div");date.className="date";date.textContent=t.date;
+   const h=document.createElement("h2");h.textContent=t.name;
+   const p=document.createElement("p");p.textContent=t.message;
+   box.append(date,h,p);left.append(box);
+ }else{
+   const img=document.createElement("img");img.className="preview-photo";img.src=photoSource(page-1);img.alt="";
+   img.onerror=()=>{img.onerror=null;img.src=placeholder(active)};left.append(img);
+ }
+}
+function showPhoto(){
+ editTargets=null;
+ const photos=photoList(),n=pageTotal(),p=photos[slide-1],img=$("photo");
+ $("bookLetter").hidden=slide!==0;$("bookPhoto").hidden=slide===0;
+ facingPage(slide-1);
+ if(slide>0){
+ img.onerror=()=>{img.onerror=null;img.src=placeholder(active)};
+ img.src=photoSource(slide-1);img.alt=p?.caption||config.trip[active].name+" · "+slide;
+ }
+ $("count").textContent=(slide+1)+" / "+n;
+ $("caption").textContent=p?.caption||"";
+ if(editing&&slide>0&&p){
+   if(typeof p==="string")photos[slide-1]={src:p,caption:""};
+   $("caption").dataset.edit=`trip.${active}.photos.${slide-1}.caption`;
+   $("caption").textContent=photos[slide-1].caption||"添加照片小标题";
+ }else delete $("caption").dataset.edit;
+ $("prevPhoto").disabled=slide===0;$("nextPhoto").disabled=slide===n-1;
+ $("cornerPrev").disabled=slide===0;$("cornerNext").disabled=slide===n-1;
+ $("bookRight").scrollTop=0;
+}
+function openAlbum(i){
+ active=i;slide=0;const t=config.trip[i];
+ bindText($("kicker"),`trip.${i}.stop`);
+ bindText($("date"),`trip.${i}.date`);bindText($("place"),`trip.${i}.name`);bindText($("message"),`trip.${i}.message`);
+ $("prevStop").disabled=i===0;$("nextStop").disabled=i===4;
+ $("albumPhotos").hidden=!editing;showPhoto();if(!$("album").open)$("album").showModal();
+}
+function changePhoto(d){
+ const next=Math.max(0,Math.min(pageTotal()-1,slide+d));
+ if(next===slide)return;
+ const stage=$("bookStage"),right=$("bookRight");
+ stage.querySelectorAll(".turn-leaf").forEach(el=>el.remove());
+ right.classList.remove("turn-in");
+ const leaf=d>0?right.cloneNode(true):null;
+ if(leaf){
+   leaf.removeAttribute("id");
+   leaf.querySelectorAll("[id],[data-edit]").forEach(el=>{el.removeAttribute("id");el.removeAttribute("data-edit")});
+   leaf.className="book-page book-right turn-leaf";leaf.setAttribute("aria-hidden","true");stage.append(leaf);
+   setTimeout(()=>leaf.remove(),650);
+ }
+ slide=next;showPhoto();
+ if(d<0){void right.offsetWidth;right.classList.add("turn-in");setTimeout(()=>right.classList.remove("turn-in"),520)}
+}
+function mark(){
+ if(!checks.includes(active)){
+   checks.push(active);try{localStorage.setItem("scroll2026-checks",JSON.stringify(checks))}catch{}
+   renderStops();if(active===4){$("gift").showModal();window.burst?.(innerWidth/2,innerHeight*.35,100)}
+ }
+}
+$("prevStop").onclick=()=>{mark();if(!$("gift").open&&active>0)openAlbum(active-1)};
+$("nextStop").onclick=()=>{mark();if(active<4)openAlbum(active+1)};
+$("album").addEventListener("close",mark);
+$("closeAlbum").onclick=$("back").onclick=()=>$("album").close();
+$("prevPhoto").onclick=()=>changePhoto(-1);$("nextPhoto").onclick=()=>changePhoto(1);
+$("cornerPrev").onclick=()=>changePhoto(-1);$("cornerNext").onclick=()=>changePhoto(1);
+let sx=0,sy=0;
+$("bookStage").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$("bookStage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))changePhoto(dx<0?1:-1)},{passive:true});
+$("album").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")changePhoto(-1);if(e.key==="ArrowRight")changePhoto(1)});
+$("openPhoto").onclick=()=>{$("largePhoto").src=$("photo").src;$("zoom").showModal()};
+$("closeZoom").onclick=()=>$("zoom").close();$("closeGift").onclick=()=>$("gift").close();
+$("begin").addEventListener("click",()=>document.querySelector(".stop").scrollIntoView({behavior:"smooth",block:"center"}));
+const audio=$("bgm");
+// 首次用户交互后播放。音量变化使用独立的动画，连续点击时取消旧淡变。
+audio.volume=0;
+let wantsMusic=false,musicAttempted=false,musicUnavailable=false,fadeFrame=0,musicRequest=0;
+function soundState(){
+ const playing=wantsMusic&&!audio.paused;
+ $("soundLabel").dataset.edit=playing?"text.play":"text.mute";
+ $("soundLabel").textContent=config.text[playing?"play":"mute"];
+ $("sound").setAttribute("aria-pressed",String(playing));
+ $("sound").setAttribute("aria-label",playing?"暂停背景音乐":"播放背景音乐");
+}
+function fadeVolume(target,duration,done){
+ cancelAnimationFrame(fadeFrame);
+ const start=audio.volume,begin=performance.now();
+ function tick(now){
+   const t=Math.min(1,(now-begin)/duration),ease=t*t*(3-2*t);
+   audio.volume=Math.max(0,Math.min(1,start+(target-start)*ease));
+   if(t<1)fadeFrame=requestAnimationFrame(tick);
+   else{fadeFrame=0;done?.()}
+ }
+ fadeFrame=requestAnimationFrame(tick);
+}
+async function setMusic(on,manual=false){
+ const request=++musicRequest;
+ wantsMusic=on;cancelAnimationFrame(fadeFrame);fadeFrame=0;
+ if(!on){
+   soundState();
+   if(audio.paused){audio.volume=0;return}
+   fadeVolume(0,1000,()=>{if(!wantsMusic)audio.pause()});
+   return;
+ }
+ if(musicUnavailable&&manual){musicUnavailable=false;audio.load()}
+ if(musicUnavailable){wantsMusic=false;soundState();return}
+ if(audio.paused)audio.volume=0;
+ try{
+   await audio.play();
+   if(request!==musicRequest||!wantsMusic)return;
+   soundState();fadeVolume(.45,2500);
+ }catch(error){
+   if(request!==musicRequest)return;
+   wantsMusic=false;soundState();
+   if(error.name==="NotSupportedError"||audio.error){
+     musicUnavailable=true;console.debug("背景音乐暂不可用，请检查 ./audio/bgm.mp3");
+   }else if(error.name==="NotAllowedError")musicAttempted=false;
+ }
+}
+$("sound").onclick=()=>{musicAttempted=true;setMusic(!wantsMusic,true)};
+document.addEventListener("click",e=>{
+ if(e.target.closest(".opening"))return;
+ if(musicAttempted||musicUnavailable||e.target.closest("#sound"))return;
+ if(e.target.closest("button,a,input,textarea,select,[role=button]")){
+   musicAttempted=true;setMusic(true);
+ }
+},true);
+audio.addEventListener("play",soundState);
+audio.addEventListener("pause",soundState);
+audio.addEventListener("error",()=>{
+ musicUnavailable=true;wantsMusic=false;++musicRequest;
+ cancelAnimationFrame(fadeFrame);audio.volume=0;soundState();
+ console.debug("背景音乐暂不可用，请检查 ./audio/bgm.mp3");
+});
+// 使用 IndexedDB 保存照片和文字，避免 Base64 图片占满 localStorage。
+let db=null,saveChain=Promise.resolve();
+function openDB(){
+ return new Promise(resolve=>{
+   if(!window.indexedDB)return resolve(null);
+   const r=indexedDB.open("travel-scroll-editor",1);
+   r.onupgradeneeded=()=>r.result.createObjectStore("configs");
+   r.onsuccess=()=>resolve(r.result);r.onerror=r.onblocked=()=>resolve(null);
+ });
+}
+function readDB(){
+ return new Promise(resolve=>{
+   if(!db)return resolve(null);
+   const r=db.transaction("configs").objectStore("configs").get(storageKey);
+   r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null);
+ });
+}
+// 文字单独保存，避免每次输入复制和写入全部 Base64 照片。
+let fields={},fieldTimer;
+const fieldKey=storageKey+"::fields",localFieldKey="scroll2026-fields:"+storageKey;
+function queueField(path,value){
+ fields[path]=value;
+ clearTimeout(fieldTimer);
+ fieldTimer=setTimeout(flushFields,650);
+}
+function flushFields(){
+ clearTimeout(fieldTimer);
+ fieldTimer=null;
+ const snapshot={...fields};
+ try{localStorage.setItem(localFieldKey,JSON.stringify(snapshot))}catch{}
+ if(!db){if($("letterDialog").open)$("letterStatus").textContent="已自动保存";return}
+ saveChain=saveChain.then(()=>new Promise((resolve,reject)=>{
+   const tx=db.transaction("configs","readwrite");
+   tx.objectStore("configs").put(snapshot,fieldKey);
+   tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error);
+ })).catch(()=>notice("文字保存失败，请导出配置备份"));
+ saveChain.then(()=>{if(!fieldTimer&&$("letterDialog").open)$("letterStatus").textContent="已自动保存"});
+}
+function readFields(){
+ return new Promise(resolve=>{
+   let backup={};try{backup=JSON.parse(localStorage.getItem(localFieldKey)||"{}")}catch{}
+   if(!db)return resolve(backup);
+   const r=db.transaction("configs").objectStore("configs").get(fieldKey);
+   r.onsuccess=()=>resolve({...r.result,...backup});r.onerror=()=>resolve(backup);
+ });
+}
+function persist(){
+ // 仅在照片增删、排序或重置时保存完整配置。
+ clearTimeout(fieldTimer);
+ const snapshot=clone(config);
+ fields={};
+ try{localStorage.removeItem(localFieldKey)}catch{}
+ if(!db){save();return}
+ saveChain=saveChain.then(()=>new Promise((resolve,reject)=>{
+   const tx=db.transaction("configs","readwrite");
+   const store=tx.objectStore("configs");
+   store.put(snapshot,storageKey);store.delete(fieldKey);
+   tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error);
+ })).catch(()=>notice("保存失败，请导出配置备份"));
+}
+function updateText(path,value){
+ setPath(path,value);
+ // 只更新当前文字，保留地标、图册图片和粒子画布。
+ if(!editTargets){
+   editTargets=new Map();
+   document.querySelectorAll("[data-edit]").forEach(el=>{
+     const key=el.dataset.edit;
+     if(!editTargets.has(key))editTargets.set(key,[]);
+     editTargets.get(key).push(el);
+   });
+ }
+ (editTargets.get(path)||[]).forEach(el=>el.textContent=value);
+ queueField(path,value);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&fieldTimer)flushFields()});
+addEventListener("pagehide",()=>{if(fieldTimer)flushFields()});
+function repaint(){
+ refreshText();renderStops();soundState();
+ if($("album").open){
+   bindText($("kicker"),`trip.${active}.stop`);
+   bindText($("date"),`trip.${active}.date`);
+   bindText($("place"),`trip.${active}.name`);
+   bindText($("message"),`trip.${active}.message`);showPhoto();
+ }
+}
+function updateEditing(){
+ document.body.classList.toggle("edit-on",editing);
+ $("editToggle").setAttribute("aria-pressed",String(editing));
+ $("editorTools").hidden=!editing;
+ $("albumPhotos").hidden=!editing;
+}
+$("editToggle").onclick=()=>{editing=!editing;updateEditing();notice(editing?"点击文字即可编辑":"已关闭编辑模式")};
+// 捕获文字点击，避免同时触发原按钮或站点操作。
+document.addEventListener("click",e=>{
+ if(!editing)return;
+ const el=e.target.closest("[data-edit]");
+ if(!el)return;
+ e.preventDefault();e.stopPropagation();editText(el.dataset.edit);
+},true);
+function editorShell(title){
+ $("editForm").replaceChildren();
+ const h=document.createElement("h2");h.textContent=title;h.className="kicker";
+ $("editForm").append(h);
+}
+function formLabel(title,control){
+ const label=document.createElement("label");label.append(title,control);$("editForm").append(label);
+}
+function editText(path){
+ editorShell("编辑文字");
+ const input=document.createElement("textarea");input.rows=4;input.value=getPath(path)||"";
+ formLabel("修改会自动保存",input);
+ input.oninput=e=>{if(!e?.isComposing)updateText(path,input.value)};
+ input.addEventListener("compositionend",()=>updateText(path,input.value));
+ const done=document.createElement("button");done.type="submit";done.className="action primary";done.textContent="完成";
+ $("editForm").append(done);$("editForm").onsubmit=e=>{e.preventDefault();$("editDialog").close()};
+ $("editDialog").showModal();input.focus();
+}
+function photoManager(index=active){
+ editorShell("管理图册照片");
+ const select=document.createElement("select");
+ config.trip.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.name;select.append(o)});
+ select.value=index;formLabel("选择站点",select);
+ const list=document.createElement("div");$("editForm").append(list);
+ const upload=document.createElement("input");upload.type="file";upload.accept="image/*";upload.multiple=true;
+ formLabel("添加本地照片",upload);
+ const done=document.createElement("button");done.type="submit";done.className="action primary";done.textContent="完成";$("editForm").append(done);
+ function renderList(){
+   const photos=config.trip[index].photos;
+   list.replaceChildren();
+   photos.forEach((p,i)=>{
+     const row=document.createElement("div");row.className="photo-row";
+     const img=document.createElement("img");img.src=typeof p==="string"?p:p.src;img.alt="";
+     const body=document.createElement("div"),caption=document.createElement("input");
+     caption.placeholder="照片小标题";caption.value=typeof p==="string"?"":p.caption||"";
+     const saveCaption=()=>{
+       if(typeof photos[i]==="string")photos[i]={src:photos[i],caption:""};
+       updateText(`trip.${index}.photos.${i}.caption`,caption.value);
+     };
+     caption.oninput=e=>{if(!e.isComposing)saveCaption()};
+     caption.addEventListener("compositionend",saveCaption);
+     const actions=document.createElement("div");actions.className="row-actions";
+     for(const [label,fn,disabled] of [
+       ["上移",()=>{[photos[i-1],photos[i]]=[photos[i],photos[i-1]]},i===0],
+       ["下移",()=>{[photos[i+1],photos[i]]=[photos[i],photos[i+1]]},i===photos.length-1],
+       ["删除",()=>photos.splice(i,1),false]
+     ]){
+       const btn=document.createElement("button");btn.type="button";btn.className="action";btn.textContent=label;btn.disabled=disabled;
+       btn.onclick=()=>{fn();persist();renderList()};actions.append(btn);
+     }
+     const replace=document.createElement("button"),file=document.createElement("input");
+     replace.type="button";replace.className="action";replace.textContent="替换";
+     file.type="file";file.accept="image/*";file.hidden=true;
+     replace.onclick=()=>file.click();
+     file.onchange=async()=>{
+       if(!file.files[0])return;
+       try{
+         const src=await readImage(file.files[0]),old=photos[i];
+         photos[i]={src,caption:typeof old==="string"?"":old.caption||""};
+         persist();renderList();
+       }catch{notice("照片读取失败")}
+     };
+     actions.append(replace,file);
+     body.append(caption,actions);row.append(img,body);list.append(row);
+   });
+ }
+ select.onchange=()=>{index=Number(select.value);renderList()};
+ upload.onchange=async()=>{
+   const target=index,files=[...upload.files];
+   for(const file of files){
+     if(!file.type.startsWith("image/"))continue;
+     try{const src=await readImage(file);config.trip[target].photos.push({src,caption:file.name.replace(/\.[^.]+$/,"")});persist()}
+     catch{notice("照片读取失败")}
+   }
+   upload.value="";renderList();
+ };
+ $("editForm").onsubmit=e=>{e.preventDefault();$("editDialog").close()};
+ renderList();if(!$("editDialog").open)$("editDialog").showModal();
+}
+function readImage(file){
+ return new Promise((resolve,reject)=>{
+   const reader=new FileReader();reader.onerror=reject;reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file);
+ });
+}
+$("managePhotos").onclick=()=>photoManager(active);
+$("albumPhotos").onclick=()=>photoManager(active);
+$("closeEditor").onclick=()=>$("editDialog").close();
+$("editDialog").addEventListener("close",()=>{if(fieldTimer)flushFields();if($("album").open)repaint()});
+function download(content,type,name){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$("exportJson").onclick=()=>download(JSON.stringify(config,null,2),"application/json","travel-2026.json");
+$("copyData").onclick=async()=>{
+ const value="const TRIP_DATA = "+JSON.stringify(config.trip,null,2)+";\nconst DEFAULT_TEXT = "+JSON.stringify(config.text,null,2)+";\nconst NEW_YEAR_LETTER = "+JSON.stringify(config.letter,null,2)+";";
+ try{await navigator.clipboard.writeText(value);notice("配置已复制")}
+ catch{editorShell("复制配置");const box=document.createElement("textarea");box.rows=10;box.value=value;$("editForm").append(box);$("editForm").onsubmit=e=>e.preventDefault();$("editDialog").showModal();box.select()}
+};
+$("exportHtml").onclick=()=>{
+ const root=document.documentElement.cloneNode(true);
+ root.querySelector("body").classList.remove("edit-on");
+ root.querySelectorAll("dialog").forEach(d=>d.removeAttribute("open"));
+ root.querySelector("#editorTools").hidden=true;
+ root.querySelector("#notice").hidden=true;
+ root.querySelector("#stops").replaceChildren();
+ root.querySelector("#scene").replaceChildren();root.querySelector("#route").replaceChildren();
+ root.querySelector("#editForm").replaceChildren();
+ root.querySelector("#savedConfig").textContent=JSON.stringify(config).replace(/</g,"\\u003c");
+ download("<!doctype html>\n"+root.outerHTML,"text/html;charset=utf-8","travel-2026.html");
+};
+$("reset").onclick=()=>{
+ if(!confirm("重置全部文字和照片？此操作会覆盖当前编辑内容。"))return;
+ config=clone(defaults);persist();repaint();notice("已恢复默认内容");
+};
+// 终点信件与站点文字使用相同的轻量保存机制。
+const letterInputs={to:"letterTo",body:"letterBody",from:"letterFrom",date:"letterDate"};
+$("openLetter").onclick=()=>{
+ for(const [key,id] of Object.entries(letterInputs))$(id).value=config.letter[key]||"";
+ $("letterStatus").textContent="内容自动保存在当前浏览器";
+ $("letterDialog").showModal();
+};
+for(const [key,id] of Object.entries(letterInputs)){
+ const input=$(id);
+ const store=()=>{setPath("letter."+key,input.value);queueField("letter."+key,input.value);$("letterStatus").textContent="正在自动保存…"};
+ input.addEventListener("input",e=>{if(!e.isComposing)store()});
+ input.addEventListener("compositionend",store);
+}
+$("saveLetter").onclick=async()=>{
+ flushFields();await saveChain;
+ $("letterStatus").textContent="信件已保存，可随时回来继续写";
+};
+$("exportLetter").onclick=()=>{
+ const l=config.letter;
+ download([l.to,l.body,l.from,l.date].filter(Boolean).join("\n\n"),"text/plain;charset=utf-8","给你的2027新年信.txt");
+};
+$("closeLetter").onclick=()=>$("letterDialog").close();
+$("letterDialog").addEventListener("close",()=>{if(fieldTimer)flushFields()});
+// 全屏粒子使用同一画布。后台暂停，移动端降低粒子数量。
+function startParticles(){
+ const canvas=$("dust"),ctx=canvas.getContext("2d"),toggle=$("particlesToggle");
+ if(!ctx)return;
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ let enabled=!motion.matches;
+ try{const pref=localStorage.getItem("scroll2026-atmosphere");if(pref!==null)enabled=pref==="on"}catch{}
+ let w=innerWidth,h=innerHeight,particles=[],sparks=[],raf=0,last=0,lastTrail=0;
+ const random=(a,b)=>a+Math.random()*(b-a),types=["snow","star","heart","petal"];
+ const fallingMix=["star","heart","star","petal","heart","star","snow","heart"];
+ // 预绘制柔光精灵，动画帧只做贴图，减少手机上的渐变计算。
+ const sprites={};
+ function sprite(kind){
+   const c=document.createElement("canvas");c.width=c.height=64;
+   const g=c.getContext("2d");g.translate(32,32);
+   const glow=g.createRadialGradient(0,0,1,0,0,29);
+   glow.addColorStop(0,"rgba(255,244,218,.7)");glow.addColorStop(.5,"rgba(255,222,232,.24)");glow.addColorStop(1,"rgba(255,235,237,0)");
+   g.fillStyle=glow;g.fillRect(-32,-32,64,64);
+   const grad=g.createLinearGradient(-9,-14,9,15);
+   if(kind==="snow"){
+     grad.addColorStop(0,"#fff");grad.addColorStop(1,"#cdeaff");
+     g.fillStyle=grad;g.beginPath();g.arc(0,0,7,0,Math.PI*2);g.fill();
+   }else if(kind==="star"){
+     grad.addColorStop(0,"#fff");grad.addColorStop(.5,"#fff6c5");grad.addColorStop(1,"#ffc9a3");
+     g.fillStyle=grad;g.beginPath();g.moveTo(0,-19);g.quadraticCurveTo(2,-2,17,0);g.quadraticCurveTo(2,2,0,19);g.quadraticCurveTo(-2,2,-17,0);g.quadraticCurveTo(-2,-2,0,-19);g.fill();
+   }else if(kind==="heart"){
+     grad.addColorStop(0,"#fff2de");grad.addColorStop(.45,"#ffbfd2");grad.addColorStop(1,"#e99bbf");
+     g.fillStyle=grad;g.beginPath();g.moveTo(0,15);g.bezierCurveTo(-28,-2,-12,-23,0,-10);g.bezierCurveTo(12,-23,28,-2,0,15);g.fill();
+     g.fillStyle="#fff5e9";g.beginPath();g.ellipse(-9,-7,3,1.6,-.5,0,Math.PI*2);g.fill();
+   }else{
+     grad.addColorStop(0,"#fff0ef");grad.addColorStop(.5,"#ffc9dc");grad.addColorStop(1,"#e995bb");
+     g.fillStyle=grad;g.beginPath();g.moveTo(-13,10);g.bezierCurveTo(-20,-9,5,-17,17,-12);g.bezierCurveTo(14,7,2,18,-13,10);g.fill();
+     g.strokeStyle="#fff1e8";g.lineWidth=1;g.beginPath();g.moveTo(-10,9);g.quadraticCurveTo(0,0,12,-9);g.stroke();
+   }
+   return c;
+ }
+ types.forEach(t=>{
+   sprites[t]=sprite(t);
+   const blurred=document.createElement("canvas");blurred.width=blurred.height=64;
+   const b=blurred.getContext("2d");b.filter="blur(1.3px)";b.drawImage(sprites[t],0,0);sprites[t+"Blur"]=blurred;
+ });
+ function resize(){
+   w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);
+   canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+   particles=Array.from({length:w<600?72:125},(_,i)=>{
+     const depth=i%3;
+     return {x:random(0,w),y:random(0,h),depth,type:fallingMix[i%fallingMix.length],phase:random(0,6.28),size:depth===0?random(9,14):depth===1?random(16,24):random(25,37)};
+   });
+ }
+ function burst(x,y,n=14){
+   if(!enabled)return;
+   for(let i=0;i<n;i++){
+     const a=random(0,Math.PI*2),v=random(.5,n>40?5:2.3);
+     sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:random(24,48),type:Math.random()<.48?"heart":"star",size:random(12,24)});
+   }
+   if(sparks.length>170)sparks.splice(0,sparks.length-170);
+ }
+ window.burst=burst;
+ function frame(now){
+   raf=0;if(!enabled||document.hidden)return;
+   if($("editDialog").open||$("letterDialog").open){ctx.clearRect(0,0,w,h);return}
+   const dt=Math.min(2,(now-last)/16.67||1);last=now;ctx.clearRect(0,0,w,h);
+   for(const p of particles){
+     p.phase+=dt*(.012+p.depth*.004);
+     p.x+=(Math.sin(p.phase)*.32+.12)*(1+p.depth*.25)*dt;
+     p.y+=(.22+p.depth*.22)*dt;
+     if(p.y>h+25){p.y=-25;p.x=random(0,w)}
+     if(p.x>w+25)p.x=-25;if(p.x< -30)p.x=w+20;
+     const alpha=p.type==="star"?.48+.42*Math.sin(p.phase*1.8)**2:p.depth===2?.45:.72;
+     ctx.save();ctx.globalAlpha=alpha;ctx.translate(p.x,p.y);
+     if(p.type==="petal"||p.type==="heart")ctx.rotate(Math.sin(p.phase)*.6);
+     ctx.drawImage(sprites[p.type+(p.depth===2?"Blur":"")],-p.size/2,-p.size/2,p.size,p.size);ctx.restore();
+   }
+   for(let i=sparks.length-1;i>=0;i--){
+     const p=sparks[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.025*dt;p.life-=dt;
+     if(p.life<=0){sparks.splice(i,1);continue}
+     ctx.globalAlpha=Math.min(1,p.life/20);ctx.drawImage(sprites[p.type],p.x-p.size/2,p.y-p.size/2,p.size,p.size);
+   }
+   ctx.globalAlpha=1;raf=requestAnimationFrame(frame);
+ }
+ function update(){
+   toggle.setAttribute("aria-pressed",String(enabled));
+   toggle.textContent=enabled?"✧ 氛围":"✧ 已关闭";
+   if(enabled&&!document.hidden&&!$("editDialog").open&&!$("letterDialog").open&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}
+   if(!enabled||document.hidden){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,w,h);sparks=[]}
+ }
+ toggle.onclick=()=>{enabled=!enabled;try{localStorage.setItem("scroll2026-atmosphere",enabled?"on":"off")}catch{}update()};
+ addEventListener("pointerdown",e=>{
+   if(!e.target.closest("button,dialog,input,textarea,select,a"))burst(e.clientX,e.clientY);
+ },{passive:true});
+ addEventListener("pointermove",e=>{
+   if(!enabled||e.pointerType==="touch"||performance.now()-lastTrail<55)return;
+   lastTrail=performance.now();burst(e.clientX,e.clientY,2);
+ },{passive:true});
+ addEventListener("touchmove",e=>{
+   if(!enabled||!e.touches.length||performance.now()-lastTrail<55)return;
+   lastTrail=performance.now();burst(e.touches[0].clientX,e.touches[0].clientY,2);
+ },{passive:true});
+ addEventListener("resize",resize);document.addEventListener("visibilitychange",update);
+ $("editDialog").addEventListener("close",update);
+ $("letterDialog").addEventListener("close",update);
+ resize();update();
+}
+// 开场信封可在编辑模式中随时预览。
+let openingPreview=false,openingTimer,openingBusy=false;
+function showOpening(preview=false){
+ openingPreview=preview;openingBusy=false;clearTimeout(openingTimer);
+ const layer=$("opening");
+ layer.hidden=false;layer.classList.remove("is-open","is-leaving");
+ document.body.classList.add("opening-active");
+ document.querySelectorAll(".bar, #editorTools, main").forEach(el=>el.inert=true);
+ layer.querySelectorAll("[data-edit]").forEach(el=>{
+   if(editing){el.tabIndex=0;el.setAttribute("role","button")}
+   else{el.removeAttribute("tabindex");el.removeAttribute("role")}
+ });
+ $("openingBurst").replaceChildren();
+ $("waxSeal").focus({preventScroll:true});
+}
+function closeOpening(){
+ clearTimeout(openingTimer);
+ $("opening").hidden=true;openingBusy=false;
+ document.body.classList.remove("opening-active");
+ document.querySelectorAll(".bar, #editorTools, main").forEach(el=>el.inert=false);
+ const target=openingPreview?$("previewOpening"):$("begin");
+ target.focus({preventScroll:true});
+}
+function decorateOpening(){
+ const flakes=$("openingFlakes");
+ for(let i=0;i<36;i++){
+   const el=document.createElement("span");el.className="opening-flake";
+   el.textContent=i%13===0?"♥":i%3===0?"✦":"❄";
+   el.style.left=Math.random()*100+"%";el.style.fontSize=8+Math.random()*12+"px";
+   el.style.animationDuration=9+Math.random()*13+"s";
+   el.style.animationDelay=-Math.random()*20+"s";
+   el.style.setProperty("--drift",Math.random()*100-50+"px");flakes.append(el);
+ }
+}
+$("waxSeal").onclick=()=>{
+ if(openingBusy)return;
+ openingBusy=true;
+ if(!wantsMusic){musicAttempted=true;setMusic(true,true)}
+ const layer=$("opening");layer.classList.add("is-open");
+ const burst=$("openingBurst");
+ for(let i=0;i<26;i++){
+   const el=document.createElement("span"),angle=Math.random()*Math.PI*2,dist=45+Math.random()*130;
+   el.className="opening-spark";el.textContent=i%2?"♥":"✦";
+   el.style.color=i%3?"#d88baa":"#d4a054";
+   el.style.setProperty("--sx",Math.cos(angle)*dist+"px");
+   el.style.setProperty("--sy",Math.sin(angle)*dist+"px");burst.append(el);
+ }
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){closeOpening();return}
+ layer.classList.add("is-leaving");openingTimer=setTimeout(closeOpening,1100);
+};
+$("skipOpening").onclick=closeOpening;
+$("previewOpening").onclick=()=>showOpening(true);
+$("opening").addEventListener("keydown",e=>{
+ if($("editDialog").open)return;
+ if(e.key==="Escape"){e.preventDefault();closeOpening();return}
+ if(editing&&e.key==="Enter"&&e.target.dataset.edit){e.preventDefault();e.target.click();return}
+ if(e.key==="Tab"){
+   const nodes=[...$("opening").querySelectorAll("button,[tabindex='0']")];
+   if(!nodes.length)return;
+   if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}
+   else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}
+ }
+});
+// 先显示默认内容，再恢复浏览器保存的修改。
+async function init(){
+ db=await openDB();
+ const saved=await readDB();
+ if(saved?.trip?.length===5&&saved.text)config=saved;
+ config.text={...DEFAULT_TEXT,...config.text};
+ config.letter={...defaults.letter,...config.letter};
+ fields=await readFields();
+ for(const [path,value] of Object.entries(fields)){
+   try{
+     const match=path.match(/^trip\.(\d+)\.photos\.(\d+)\.caption$/);
+     if(match){
+       const photos=config.trip[Number(match[1])].photos,i=Number(match[2]);
+       if(typeof photos[i]==="string")photos[i]={src:photos[i],caption:""};
+     }
+     setPath(path,value);
+   }catch{}
+ }
+ refreshText();scene();drawRoute();renderStops();soundState();updateEditing();startParticles();
+}
+decorateOpening();showOpening();init();
+</script>
+</body>
+</html>
